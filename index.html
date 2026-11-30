@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer}.reset{border:0;border-radius:18px;padding:6p
 <header><h1>Calculadora Renda Fixa Focus</h1><div class="sub">Equivalência LCA / LCI × CDB · projeções de juros e capitalização mensal</div></header>
 
 <section class="card">
-<div class="sect">Selic e expectativas Focus · % ao ano</div>
+<div class="sect">Selic e expectativas Focus · 30/11/2026 · % ao ano</div>
 <div class="grid">
 <div class="field"><label for="selic">Selic inicial (editável)</label><input id="selic" type="text" inputmode="decimal" value="13,75"></div>
 <div class="field"><label for="cdiNow">CDI correspondente</label><input id="cdiNow" class="readonly" type="text" readonly value="13,65%"></div>
@@ -57,8 +57,8 @@ button{font:inherit;cursor:pointer}.reset{border:0;border-radius:18px;padding:6p
 <div class="projections">
 <div class="proj"><b>13,75%</b><span>Dez/2026</span><span>CDI 13,65%</span></div>
 <div class="proj"><b>13,00%</b><span>Dez/2027</span><span>CDI 12,90%</span></div>
-<div class="proj"><b>11,00%</b><span>Dez/2028</span><span>CDI 10,90%</span></div>
-<div class="proj"><b>10,50%</b><span>Dez/2029</span><span>CDI 10,40%</span></div>
+<div class="proj"><b>11,25%</b><span>Dez/2028</span><span>CDI 11,15%</span></div>
+<div class="proj"><b>10,75%</b><span>Dez/2029</span><span>CDI 10,65%</span></div>
 </div>
 
 </section>
@@ -105,7 +105,7 @@ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const decimalValue=id=>{const raw=$(id).value.trim().replace(/\\s/g,'').replace(',','.');return raw===''?NaN:Number(raw)};
 const formatDecimalInput=id=>{const n=decimalValue(id);if(Number.isFinite(n))$(id).value=n.toLocaleString('pt-BR',{maximumFractionDigits:6});};
-const targets={2027:13.00,2028:11.00,2029:10.50};
+const targets={2027:13.00,2028:11.25,2029:10.75};
 const meetingMonths=[1,3,4,6,8,9,10,12];
 let mode='lci',currentSelic=13.75;
 const tax=m=>m*30<=180?.225:m*30<=360?.20:m*30<=720?.175:.15;
@@ -171,7 +171,7 @@ function calc(){
  $('cdbFinal').textContent=money(cf);
  $('ir').textContent=pct(t*100);
  $('gain').textContent=money((mode==='lci'?lf:cf)-1000);
- $('explain').textContent='Montante sobre R$ 1.000,00 · '+m+' '+(m===1?'mês':'meses')+' · CDI mensal composto · taxa informada '+pct(r)+' do CDI. '+(m>36?'Após dez/2029, mantida a taxa terminal Focus de 10,50% a.a.':'');
+ $('explain').textContent='Montante sobre R$ 1.000,00 · '+m+' '+(m===1?'mês':'meses')+' · CDI mensal composto · taxa informada '+pct(r)+' do CDI. '+(m>36?'Após dez/2029, mantida a taxa terminal Focus de 10,75% a.a.':'');
 }
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));$('rate').value=mode==='lci'?90:100;calc()}));
 ['selic','rate','months'].forEach(id=>$(id).addEventListener('input',calc));
