@@ -7,7 +7,7 @@ Versão independente da Calculadora Renda Fixa, com identidade visual roxa.
 ## Premissas da versão 1.0
 
 - Selic inicial editável pelo usuário; o CDI inicial é calculado como Selic menos 0,10 ponto percentual.
-- Projeções de Selic para dezembro fixas, conforme a mediana do Boletim Focus de 23/11/2026:
+- Projeções de Selic para dezembro fixas, conforme a mediana do Boletim Focus de 04/12/2026:
   - Dezembro/2026: 13,75% a.a.
   - Dezembro/2027: 13,00% a.a.
   - Dezembro/2028: 11,00% a.a.
@@ -23,7 +23,7 @@ Versão independente da Calculadora Renda Fixa, com identidade visual roxa.
 
 ## Fontes
 
-- Banco Central do Brasil, Relatório Focus de 23/11/2026: https://www.bcb.gov.br/content/focus/focus/R20261123.pdf
+- Banco Central do Brasil, Relatório Focus de 23/11/2026: https://www.bcb.gov.br/content/focus/focus/R20261204.pdf
 - Banco Central do Brasil, calendário de reuniões do COPOM de 2027 (Comunicado nº 45.452, de 23/06/2026): https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=45452&tipo=Comunicado
 
 As projeções são expectativas de mercado e não garantias de taxas futuras. O cronograma mensal de reduções é uma hipótese de simulação da calculadora, não uma previsão oficial de decisões do COPOM.
